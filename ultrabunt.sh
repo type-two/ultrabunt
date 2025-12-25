@@ -24,6 +24,7 @@ export DEBIAN_FRONTEND=noninteractive
 # Configuration
 LOGFILE="/var/log/ultrabunt.log"
 BACKUP_DIR="/var/backups/ultrabunt"
+# WARNING: PHP 8.3 is hardcoded. Ensure you are on Ubuntu 24.04 or have the ondrej/php PPA.
 PHP_VER="8.3"
 NODE_LTS="20"
 
@@ -7463,21 +7464,21 @@ show_category_menu() {
         
         # System management tools at the top
         log "Adding system management menu items..."
-        menu_items+=("cloudflare-setup" "(.Y.) Cloudflare Firewall Setup")
-        menu_items+=("essentials-setup" "(.Y.) First-Time Essentials Setup")
-        menu_items+=("system-info" "(.Y.) System Information")
-        menu_items+=("mirror-management" "(.Y.) Mirror Management")
-        menu_items+=("database-management" "(.Y.) Database Management")
-        menu_items+=("swappiness" "(.Y.) Swappiness Tuning")
-        menu_items+=("wordpress-setup" "(.Y.) WordPress Management")
-        menu_items+=("reverse-proxy-addons" "(.Y.) Reverse-Proxy & Add-ons")
-        menu_items+=("web-config-summary" "(.Y.) Web Config Summary (Nginx/Apache)")
-        menu_items+=("keyboard-layout" "(.Y.) Keyboard Layout Configuration")
-        menu_items+=("php-settings" "(.Y.) PHP Configuration")
-        menu_items+=("log-viewer" "(.Y.) Log Viewer")
-        menu_items+=("bulk-ops" "(.Y.) Bulk Operations")
-        menu_items+=("terminal-size" "(.Y.) Dialog Box Size Configuration")
-        menu_items+=("" "(_*_)")
+        menu_items+=("cloudflare-setup" "Cloudflare Firewall Setup")
+        menu_items+=("essentials-setup" "First-Time Essentials Setup")
+        menu_items+=("system-info" "System Information")
+        menu_items+=("mirror-management" "Mirror Management")
+        menu_items+=("database-management" "Database Management")
+        menu_items+=("swappiness" "Swappiness Tuning")
+        menu_items+=("wordpress-setup" "WordPress Management")
+        menu_items+=("reverse-proxy-addons" "Reverse-Proxy & Add-ons")
+        menu_items+=("web-config-summary" "Web Config Summary (Nginx/Apache)")
+        menu_items+=("keyboard-layout" "Keyboard Layout Configuration")
+        menu_items+=("php-settings" "PHP Configuration")
+        menu_items+=("log-viewer" "Log Viewer")
+        menu_items+=("bulk-ops" "Bulk Operations")
+        menu_items+=("terminal-size" "Dialog Box Size Configuration")
+        menu_items+=("" "───────")
         
         log "Processing categories array with ${#CATEGORIES[@]} entries"
         # Build sortable array as name:id:installed:total for alphabetical ordering by name
@@ -7579,7 +7580,7 @@ show_category_menu() {
         
         log "Adding additional menu items..."
         # System management tools at the top
-        menu_items+=("" "(_*_)")
+        menu_items+=("" "───────")
         # Map Quit to the displayed hotkey letter so pressing 'Q' jumps/selects it
         menu_items+=("Q" "(Q) Exit Installer")
         
@@ -7780,10 +7781,10 @@ show_buntage_list() {
                 local status="✗ Not Installed"
                 local display_text
                 if is_package_installed "$name"; then
-                    status="✓ Installed"
-                    display_text="(.Y.) ${PKG_DESC[$name]:-No description} [$status]"
+                    status="[INSTALLED]"
+                    display_text="✅ ${PKG_DESC[$name]:-No description} $status"
                 else
-                    display_text="(_*_) ${PKG_DESC[$name]:-No description} [$status]"
+                    display_text="📦 ${PKG_DESC[$name]:-No description}"
                 fi
                 # Use buntage key as both the selection value and display text
         # This ensures whiptail returns the buntage key, not the description
@@ -7823,10 +7824,10 @@ show_buntage_list() {
 
         # Inject Z-Code submenu entry inside Gaming Platforms category
         if [[ "$category" == "gaming-platforms" ]]; then
-            menu_items+=("zcode-menu" "(.Y.) Z-Code & Interactive Fiction")
+            menu_items+=("zcode-menu" "Z-Code & Interactive Fiction")
         fi
         
-        menu_items+=("" "(_*_)")
+        menu_items+=("" "───────")
         menu_items+=("zback" "(B) ← Back to Categories")
         
         local choice
@@ -7848,8 +7849,8 @@ show_buntage_list() {
 show_zcode_menu() {
     while true; do
         local menu_items=()
-        menu_items+=("manage-frotz" "(.Y.) Manage Frotz (Install/Remove/Info)")
-        menu_items+=("manage-gargoyle" "(.Y.) Build & Install Gargoyle (Source)")
+        menu_items+=("manage-frotz" "Manage Frotz (Install/Remove/Info)")
+        menu_items+=("manage-gargoyle" "Build & Install Gargoyle (Source)")
         menu_items+=("zback" "(B) ← Back to Gaming Platforms")
 
         local choice
@@ -7900,12 +7901,12 @@ show_buntage_actions() {
         local menu_items=()
         
         if is_package_installed "$name"; then
-            menu_items+=("reinstall" "(.Y.) Reinstall Buntage")
-            menu_items+=("remove" "(.Y.) Remove Buntage")
-            menu_items+=("info" "(.Y.) Show Detailed Info")
+            menu_items+=("reinstall" "Reinstall Buntage")
+            menu_items+=("remove" "Remove Buntage")
+            menu_items+=("info" "Show Detailed Info")
         else
-            menu_items+=("install" "(.Y.) Install Buntage")
-            menu_items+=("info" "(.Y.) Show Detailed Info")
+            menu_items+=("install" "Install Buntage")
+            menu_items+=("info" "Show Detailed Info")
         fi
         
         menu_items+=("zback" "(B) ← Back to Buntage List")
@@ -8027,15 +8028,15 @@ show_dialog_size_menu() {
         local current_info="Current: ${CURRENT_DIALOG_PRESET} (${DIALOG_HEIGHT}×${DIALOG_WIDTH})"
         
         local menu_items=()
-        menu_items+=("compact" "(.Y.) Compact (20×70) - Minimal space")
-        menu_items+=("standard" "(.Y.) Standard (24×80) - Default size")
-        menu_items+=("large" "(.Y.) Large (30×100) - More content")
-        menu_items+=("wide" "(.Y.) Wide (24×120) - Wider menus")
-        menu_items+=("tall" "(.Y.) Tall (35×80) - More menu items")
-        menu_items+=("huge" "(.Y.) Huge (40×140) - Maximum size")
-        menu_items+=("" "(_*_)")
-        menu_items+=("custom" "(.Y.) Custom Size - Set your own")
-        menu_items+=("preview" "(.Y.) Preview Current Size")
+        menu_items+=("compact" "Compact (20×70) - Minimal space")
+        menu_items+=("standard" "Standard (24×80) - Default size")
+        menu_items+=("large" "Large (30×100) - More content")
+        menu_items+=("wide" "Wide (24×120) - Wider menus")
+        menu_items+=("tall" "Tall (35×80) - More menu items")
+        menu_items+=("huge" "Huge (40×140) - Maximum size")
+        menu_items+=("" "───────")
+        menu_items+=("custom" "Custom Size - Set your own")
+        menu_items+=("preview" "Preview Current Size")
         menu_items+=("back" "(Z) ← Back to Main Menu")
         
         local choice
@@ -8097,11 +8098,11 @@ set_custom_dialog_size() {
 
 show_dialog_preview() {
     local preview_items=()
-    preview_items+=("item1" "(.Y.) Sample menu item 1")
-    preview_items+=("item2" "(.Y.) Sample menu item 2")
-    preview_items+=("item3" "(.Y.) Sample menu item 3")
-    preview_items+=("item4" "(.Y.) Sample menu item 4")
-    preview_items+=("item5" "(.Y.) Sample menu item 5")
+    preview_items+=("item1" "Sample menu item 1")
+    preview_items+=("item2" "Sample menu item 2")
+    preview_items+=("item3" "Sample menu item 3")
+    preview_items+=("item4" "Sample menu item 4")
+    preview_items+=("item5" "Sample menu item 5")
     
     ui_menu "Dialog Size Preview" \
         "This is how your dialog boxes look with current settings:\n\nSize: ${DIALOG_HEIGHT}×${DIALOG_WIDTH}\nMenu height: ${DIALOG_MENU_HEIGHT}\nPreset: ${CURRENT_DIALOG_PRESET}" \
@@ -8122,13 +8123,13 @@ show_terminal_size_menu() {
         local current_size="${current_cols}x${current_lines}"
         
         local menu_items=()
-        menu_items+=("small" "(.Y.) Small Terminal (80x24) - Classic size")
-        menu_items+=("medium" "(.Y.) Medium Terminal (120x30) - Balanced")
-        menu_items+=("large" "(.Y.) Large Terminal (160x40) - Development")
-        menu_items+=("xlarge" "(.Y.) Extra Large (200x50) - Multi-pane")
-        menu_items+=("custom" "(.Y.) Custom Size - Set your own")
-        menu_items+=("" "(_*_)")
-        menu_items+=("detect" "(.Y.) Show Current Size")
+        menu_items+=("small" "Small Terminal (80x24) - Classic size")
+        menu_items+=("medium" "Medium Terminal (120x30) - Balanced")
+        menu_items+=("large" "Large Terminal (160x40) - Development")
+        menu_items+=("xlarge" "Extra Large (200x50) - Multi-pane")
+        menu_items+=("custom" "Custom Size - Set your own")
+        menu_items+=("" "───────")
+        menu_items+=("detect" "Show Current Size")
         menu_items+=("back" "(Z) ← Back to Main Menu")
         
         local choice
@@ -9708,13 +9709,13 @@ show_bulk_operations() {
         choice=$(ui_menu "Bulk Operations" \
             "Perform operations on multiple packages:" \
             20 80 10 \
-            "install-category" "(.Y.) Install All Packages in Category" \
-            "remove-category" "(.Y.) Remove All Packages in Category" \
-            "install-selected" "(.Y.) Install Selected Packages" \
-            "remove-selected" "(.Y.) Remove Selected Packages" \
-            "update-all" "(.Y.) Update All Installed Buntages" \
-            "cleanup" "(.Y.) Clean Buntage Cache & Remove Orphans" \
-            "export-list" "(.Y.) Export Installed Buntage List" \
+            "install-category" "Install All Packages in Category" \
+            "remove-category" "Remove All Packages in Category" \
+            "install-selected" "Install Selected Packages" \
+            "remove-selected" "Remove Selected Packages" \
+            "update-all" "Update All Installed Buntages" \
+            "cleanup" "Clean Buntage Cache & Remove Orphans" \
+            "export-list" "Export Installed Buntage List" \
             "zback" "(Z) ← Back to Main Menu") || break
         
         case "$choice" in
@@ -9736,7 +9737,7 @@ bulk_install_category() {
     for entry in "${CATEGORIES[@]}"; do
         local cat_id="${entry%%:*}"
         local cat_name="${entry#*:}"
-        menu_items+=("$cat_id" "(.Y.) $cat_name")
+        menu_items+=("$cat_id" "$cat_name")
     done
     
     local choice
@@ -9772,7 +9773,7 @@ bulk_remove_category() {
     for entry in "${CATEGORIES[@]}"; do
         local cat_id="${entry%%:*}"
         local cat_name="${entry#*:}"
-        menu_items+=("$cat_id" "(.Y.) $cat_name")
+        menu_items+=("$cat_id" "$cat_name")
     done
     
     local choice
@@ -10031,8 +10032,8 @@ show_essentials_setup_menu() {
 
     while true; do
         local menu_items=(
-            "install" "(.Y.) Install Essentials (curl, wget, zip, unzip, htop, snapd)"
-            "" "(_*_)"
+            "install" "Install Essentials (curl, wget, zip, unzip, htop, snapd)"
+            "" "───────"
             "back" "(Z) ← Back to Main Menu"
         )
 
@@ -10305,22 +10306,22 @@ show_wordpress_setup_menu() {
     
     while true; do
         local menu_items=(
-            "status" "(.Y.) 📊 Manage WordPress Sites"
-            "" "(_*_)"
-            "quick-nginx" "(.Y.) 🚀 Quick Setup (Nginx + WordPress)"
-            "quick-apache" "(.Y.) 🚀 Quick Setup (Apache + WordPress)"
-            "" "(_*_)"
-            "custom-nginx" "(.Y.) ⚙️  Custom Nginx Setup"
-            "custom-apache" "(.Y.) ⚙️  Custom Apache Setup"
-            "custom-db-nginx" "(.Y.) 🔧 Custom Database + Nginx Setup"
-            "custom-db-apache" "(.Y.) 🔧 Custom Database + Apache Setup"
-            "" "(_*_)"
-            "wp-cli" "(.Y.) 🔧 Install/Manage WP-CLI"
-            "wp-cleanup" "(.Y.) 🧹 WordPress Cleanup & Customization"
-            "sql-import-optimize" "(.Y.) 📊 Optimize for Large SQL Imports"
-            "ssl-setup" "(.Y.) 🔒 SSL Setup (Local or Live)"
-            "wp-security" "(.Y.) 🛡️  WordPress Security Hardening"
-            "" "(_*_)"
+            "status" "📊 Manage WordPress Sites"
+            "" "───────"
+            "quick-nginx" "🚀 Quick Setup (Nginx + WordPress)"
+            "quick-apache" "🚀 Quick Setup (Apache + WordPress)"
+            "" "───────"
+            "custom-nginx" "⚙️  Custom Nginx Setup"
+            "custom-apache" "⚙️  Custom Apache Setup"
+            "custom-db-nginx" "🔧 Custom Database + Nginx Setup"
+            "custom-db-apache" "🔧 Custom Database + Apache Setup"
+            "" "───────"
+            "wp-cli" "🔧 Install/Manage WP-CLI"
+            "wp-cleanup" "🧹 WordPress Cleanup & Customization"
+            "sql-import-optimize" "📊 Optimize for Large SQL Imports"
+            "ssl-setup" "🔒 SSL Setup (Local or Live)"
+            "wp-security" "🛡️  WordPress Security Hardening"
+            "" "───────"
             "zback" "(Z) ← Back to Main Menu"
         )
         
@@ -11828,10 +11829,10 @@ wordpress_cleanup_menu() {
         
         # Add WordPress sites to menu
         for site in "${wp_sites[@]}"; do
-            menu_items+=("$site" "(.Y.) 🧹 Clean up $site")
+            menu_items+=("$site" "🧹 Clean up $site")
         done
         
-        menu_items+=("" "(_*_)")
+        menu_items+=("" "───────")
         menu_items+=("zback" "(Z) ← Back to WordPress Menu")
         
         local choice
@@ -12610,7 +12611,7 @@ show_wordpress_status() {
         local menu_items=()
         if [[ ${#wp_sites[@]} -gt 0 ]]; then
             menu_items+=("manage" "🔧 Manage Sites")
-            menu_items+=("" "(_*_)")
+            menu_items+=("" "───────")
         fi
         menu_items+=("install" "➕ Install New WordPress Site")
         menu_items+=("refresh" "🔄 Refresh Status")
@@ -12685,7 +12686,7 @@ show_wordpress_site_management() {
             menu_items+=("$site" "$status_indicators $site")
         done
         
-        menu_items+=("" "(_*_)")
+        menu_items+=("" "───────")
         menu_items+=("zback" "(Z) ← Back to Status View")
         
         local choice
@@ -12895,20 +12896,20 @@ show_individual_site_management() {
         fi
         
         local menu_items=(
-            "" "(_*_)"
+            "" "───────"
             "view-config" "📄 View Full Web Server Config"
             "edit-config" "✏️  Edit Web Server Config"
             "wp-config" "⚙️  View/Edit wp-config.php"
             "test-db" "🗄️  Test Database Connection"
             "repair-db" "🔧 Repair Database Connection"
-            "" "(_*_)"
+            "" "───────"
             "file-access" "📁 Grant File Access to Current User"
             "grant-root" "🔑 Grant Shared Ownership to Root"
             "enable-site" "🔗 Enable/Disable Site"
             "test-site" "🧪 Test Site Accessibility"
-            "" "(_*_)"
+            "" "───────"
             "delete-site" "🗑️  Delete This Site (DANGER)"
-            "" "(_*_)"
+            "" "───────"
             "zback" "(Z) ← Back to Site List"
         )
         
@@ -14344,13 +14345,13 @@ wordpress_wpcli_management() {
         wpcli_status+="\n"
         
         local menu_items=(
-            "install" "(.Y.) 📥 Install WP-CLI"
-            "update" "(.Y.) 🔄 Update WP-CLI"
-            "uninstall" "(.Y.) 🗑️  Uninstall WP-CLI"
-            "" "(_*_)"
-            "test" "(.Y.) 🧪 Test WP-CLI on Sites"
-            "info" "(.Y.) ℹ️  Show WP-CLI Info & Commands"
-            "" "(_*_)"
+            "install" "📥 Install WP-CLI"
+            "update" "🔄 Update WP-CLI"
+            "uninstall" "🗑️  Uninstall WP-CLI"
+            "" "───────"
+            "test" "🧪 Test WP-CLI on Sites"
+            "info" "ℹ️  Show WP-CLI Info & Commands"
+            "" "───────"
             "zback" "(Z) ← Back to WordPress Menu"
         )
         
@@ -14928,18 +14929,18 @@ show_mirror_management_menu() {
         fi
         
         local menu_items=()
-        menu_items+=("current-mirror" "(.Y.) Current Mirror: $current_mirror")
-        menu_items+=("" "(_*_)")
-        menu_items+=("install-mirrorselect" "(.Y.) Install MirrorSelect Tool")
-        menu_items+=("mirrorselect-options" "(.Y.) MirrorSelect Options & Modes")
-        menu_items+=("scan-fastest" "(.Y.) Scan & Set Fastest Mirror (Quick)")
-        menu_items+=("manual-mirrorselect" "(.Y.) Open MirrorSelect Terminal (Advanced)")
-        menu_items+=("" "(_*_)")
-        menu_items+=("install-apt-mirror" "(.Y.) Install apt-mirror Tool")
-        menu_items+=("setup-local-mirror" "(.Y.) Setup Local Mirror Storage")
-        menu_items+=("update-local-mirror" "(.Y.) Update Local Mirror (Download)")
-        menu_items+=("use-local-mirror" "(.Y.) Switch to Local Mirror")
-        menu_items+=("" "(_*_)")
+        menu_items+=("current-mirror" "Current Mirror: $current_mirror")
+        menu_items+=("" "───────")
+        menu_items+=("install-mirrorselect" "Install MirrorSelect Tool")
+        menu_items+=("mirrorselect-options" "MirrorSelect Options & Modes")
+        menu_items+=("scan-fastest" "Scan & Set Fastest Mirror (Quick)")
+        menu_items+=("manual-mirrorselect" "Open MirrorSelect Terminal (Advanced)")
+        menu_items+=("" "───────")
+        menu_items+=("install-apt-mirror" "Install apt-mirror Tool")
+        menu_items+=("setup-local-mirror" "Setup Local Mirror Storage")
+        menu_items+=("update-local-mirror" "Update Local Mirror (Download)")
+        menu_items+=("use-local-mirror" "Switch to Local Mirror")
+        menu_items+=("" "───────")
         menu_items+=("back" "(Z) Back to Main Menu")
         
         local choice
@@ -15027,20 +15028,20 @@ show_mirrorselect_options_menu() {
     
     while true; do
         local menu_items=()
-        menu_items+=("interactive" "(.Y.) Interactive Mode - Select from list")
-        menu_items+=("deep" "(.Y.) Deep Mode - Accurate speed test (100k file)")
-        menu_items+=("auto" "(.Y.) Automatic Mode - Select fastest mirrors")
-        menu_items+=("" "(_*_)")
-        menu_items+=("country" "(.Y.) Filter by Country")
-        menu_items+=("region" "(.Y.) Filter by Region")
-        menu_items+=("" "(_*_)")
-        menu_items+=("http-only" "(.Y.) HTTP Only Mode")
-        menu_items+=("ftp-only" "(.Y.) FTP Only Mode")
-        menu_items+=("ipv4-only" "(.Y.) IPv4 Only Mode")
-        menu_items+=("ipv6-only" "(.Y.) IPv6 Only Mode")
-        menu_items+=("" "(_*_)")
-        menu_items+=("custom" "(.Y.) Custom Command Builder")
-        menu_items+=("" "(_*_)")
+        menu_items+=("interactive" "Interactive Mode - Select from list")
+        menu_items+=("deep" "Deep Mode - Accurate speed test (100k file)")
+        menu_items+=("auto" "Automatic Mode - Select fastest mirrors")
+        menu_items+=("" "───────")
+        menu_items+=("country" "Filter by Country")
+        menu_items+=("region" "Filter by Region")
+        menu_items+=("" "───────")
+        menu_items+=("http-only" "HTTP Only Mode")
+        menu_items+=("ftp-only" "FTP Only Mode")
+        menu_items+=("ipv4-only" "IPv4 Only Mode")
+        menu_items+=("ipv6-only" "IPv6 Only Mode")
+        menu_items+=("" "───────")
+        menu_items+=("custom" "Custom Command Builder")
+        menu_items+=("" "───────")
         menu_items+=("zback" "(Z) ← Back to Mirror Management")
         
         local choice
@@ -15338,19 +15339,19 @@ show_keyboard_layout_menu() {
         local current_layout
         current_layout=$(get_current_keyboard_layout)
         
-        local macbook_status="(_*_)"
-        local thinkpad_status="(_*_)"
-        local generic_status="(_*_)"
+        local macbook_status="[ ]"
+        local thinkpad_status="[ ]"
+        local generic_status="[ ]"
         
         case "$current_layout" in
             "macbook")
-                macbook_status="(.Y.)"
+                macbook_status="[x]"
                 ;;
             "thinkpad")
-                thinkpad_status="(.Y.)"
+                thinkpad_status="[x]"
                 ;;
             "generic")
-                generic_status="(.Y.)"
+                generic_status="[x]"
                 ;;
         esac
         
@@ -15358,10 +15359,10 @@ show_keyboard_layout_menu() {
             "macbook" "$macbook_status MacBook Layout (Cmd as Super, Cmd+Tab switching)"
             "thinkpad" "$thinkpad_status ThinkPad Layout (Standard PC layout optimized)"
             "generic" "$generic_status Generic Laptop Layout (Standard configuration)"
-            "" "(_*_)"
-            "current-status" "(.Y.) Show Current Keyboard Configuration"
-            "reset" "(.Y.) Reset to Ubuntu Defaults"
-            "" "(_*_)"
+            "" "───────"
+            "current-status" "Show Current Keyboard Configuration"
+            "reset" "Reset to Ubuntu Defaults"
+            "" "───────"
             "zback" "(Z) ← Back to Main Menu"
         )
         
@@ -15617,21 +15618,21 @@ show_database_management_menu() {
             mariadb_status="🟢 Running"
         fi
         
-        menu_items+=("show-credentials" "(.Y.) Show MariaDB Root Credentials")
-        menu_items+=("reset-root-password" "(.Y.) Reset MariaDB Root Password")
-        menu_items+=("list-databases" "(.Y.) List All Databases")
-        menu_items+=("list-users" "(.Y.) List Database Users")
-        menu_items+=("create-database" "(.Y.) Create New Database")
-        menu_items+=("create-user" "(.Y.) Create Database User")
-        menu_items+=("backup-database" "(.Y.) Backup Database")
-        menu_items+=("service-control" "(.Y.) MariaDB Service Control")
+        menu_items+=("show-credentials" "Show MariaDB Root Credentials")
+        menu_items+=("reset-root-password" "Reset MariaDB Root Password")
+        menu_items+=("list-databases" "List All Databases")
+        menu_items+=("list-users" "List Database Users")
+        menu_items+=("create-database" "Create New Database")
+        menu_items+=("create-user" "Create Database User")
+        menu_items+=("backup-database" "Backup Database")
+        menu_items+=("service-control" "MariaDB Service Control")
         
         # Show logout option if session is active
         if [[ "$MARIADB_SESSION_ACTIVE" == "true" ]]; then
-            menu_items+=("logout-session" "(.Y.) Logout (Clear Saved Password)")
+            menu_items+=("logout-session" "Logout (Clear Saved Password)")
         fi
         
-        menu_items+=("" "(_*_)")
+        menu_items+=("" "───────")
         menu_items+=("zback" "(Z) Back to Main Menu")
         
         local choice
@@ -15795,19 +15796,19 @@ show_swappiness_menu() {
         info+="State: ${entry_state}\n\nChoose an action:"
 
         local menu_items=(
-            "set-10" "(.Y.) Set runtime to 10"
-            "set-30" "(.Y.) Set runtime to 30"
-            "set-40" "(.Y.) Set runtime to 40"
-            "set-custom" "(.Y.) Set runtime to custom value"
-            "" "(_*_)"
-            "persist-10" "(.Y.) Persist swappiness 10"
-            "persist-30" "(.Y.) Persist swappiness 30"
-            "persist-40" "(.Y.) Persist swappiness 40"
-            "persist-custom" "(.Y.) Persist custom value"
-            "apply-persist" "(.Y.) Reload sysctl.conf (apply persistent values)"
-            "show-entry" "(.Y.) Show sysctl.conf swappiness lines"
-            "edit-conf" "(.Y.) Edit /etc/sysctl.conf"
-            "" "(_*_)"
+            "set-10" "Set runtime to 10"
+            "set-30" "Set runtime to 30"
+            "set-40" "Set runtime to 40"
+            "set-custom" "Set runtime to custom value"
+            "" "───────"
+            "persist-10" "Persist swappiness 10"
+            "persist-30" "Persist swappiness 30"
+            "persist-40" "Persist swappiness 40"
+            "persist-custom" "Persist custom value"
+            "apply-persist" "Reload sysctl.conf (apply persistent values)"
+            "show-entry" "Show sysctl.conf swappiness lines"
+            "edit-conf" "Edit /etc/sysctl.conf"
+            "" "───────"
             "zback" "(Z) ← Back to Main Menu"
         )
 
@@ -15866,42 +15867,42 @@ show_log_viewer_menu() {
         local menu_items=()
         
         # Always show ultrabunt log
-        menu_items+=("ultrabunt" "(.Y.) Ultrabunt Log (/var/log/ultrabunt.log)")
+        menu_items+=("ultrabunt" "Ultrabunt Log (/var/log/ultrabunt.log)")
         
         # Check for common service logs and add them if they exist
         if [[ -f "/var/log/nginx/error.log" ]]; then
-            menu_items+=("nginx-error" "(.Y.) Nginx Error Log")
+            menu_items+=("nginx-error" "Nginx Error Log")
         fi
         
         if [[ -f "/var/log/nginx/access.log" ]]; then
-            menu_items+=("nginx-access" "(.Y.) Nginx Access Log")
+            menu_items+=("nginx-access" "Nginx Access Log")
         fi
         
         if [[ -f "/var/log/apache2/error.log" ]]; then
-            menu_items+=("apache-error" "(.Y.) Apache Error Log")
+            menu_items+=("apache-error" "Apache Error Log")
         fi
         
         if [[ -f "/var/log/apache2/access.log" ]]; then
-            menu_items+=("apache-access" "(.Y.) Apache Access Log")
+            menu_items+=("apache-access" "Apache Access Log")
         fi
         
         if [[ -f "/var/log/mysql/error.log" ]]; then
-            menu_items+=("mysql-error" "(.Y.) MySQL Error Log")
+            menu_items+=("mysql-error" "MySQL Error Log")
         fi
         
         if [[ -f "/var/log/php8.1-fpm.log" ]] || [[ -f "/var/log/php8.2-fpm.log" ]] || [[ -f "/var/log/php8.3-fpm.log" ]]; then
-            menu_items+=("php-fpm" "(.Y.) PHP-FPM Log")
+            menu_items+=("php-fpm" "PHP-FPM Log")
         fi
         
         if [[ -f "/var/log/syslog" ]]; then
-            menu_items+=("syslog" "(.Y.) System Log (syslog)")
+            menu_items+=("syslog" "System Log (syslog)")
         fi
         
         if [[ -f "/var/log/auth.log" ]]; then
-            menu_items+=("auth" "(.Y.) Authentication Log")
+            menu_items+=("auth" "Authentication Log")
         fi
         
-        menu_items+=("" "(_*_)")
+        menu_items+=("" "───────")
         menu_items+=("zback" "(Z) ← Back to Main Menu")
         
         local choice
@@ -16505,14 +16506,14 @@ mariadb_service_control() {
     fi
     
     local menu_items=()
-    menu_items+=("start" "(.Y.) Start MariaDB")
-    menu_items+=("stop" "(.Y.) Stop MariaDB")
-    menu_items+=("restart" "(.Y.) Restart MariaDB")
-    menu_items+=("status" "(.Y.) Show Detailed Status")
-    menu_items+=("enable" "(.Y.) Enable Auto-start")
-    menu_items+=("disable" "(.Y.) Disable Auto-start")
-    menu_items+=("logs" "(.Y.) View Recent Logs")
-    menu_items+=("" "(_*_)")
+    menu_items+=("start" "Start MariaDB")
+    menu_items+=("stop" "Stop MariaDB")
+    menu_items+=("restart" "Restart MariaDB")
+    menu_items+=("status" "Show Detailed Status")
+    menu_items+=("enable" "Enable Auto-start")
+    menu_items+=("disable" "Disable Auto-start")
+    menu_items+=("logs" "View Recent Logs")
+    menu_items+=("" "───────")
     menu_items+=("back" "(B) Back")
     
     local choice
@@ -16678,7 +16679,7 @@ show_reverse_proxy_addons_menu() {
             items+=("mailcow" "📧 Install Mailcow + proxy it")
             items+=("umami"   "📊 Install Umami  + proxy it")
         fi
-        items+=("" "(_*_)")
+        items+=("" "───────")
         items+=("zback" "(Z) ← Back to Main Menu")
 
         local c; c=$(ui_menu "Reverse-Proxy & Add-ons" "$info" 20 80 10 "${items[@]}") || break
